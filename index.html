@@ -1,0 +1,73 @@
+Disculpa la confusión. Te refieres a un prompt técnico de programación (especificando estructura, animaciones, paleta en códigos HEX, fuentes de Google Fonts y comportamiento de código) para que una IA generadora de código construya la página exactamente como quieres.
+Aquí tienes el prompt técnico listo para copiar y pegar:
+Actúa como un desarrollador Frontend Senior y diseñador UI/UX. Desarrolla una aplicación web de una sola página (HTML5, CSS3 y JavaScript vanilla en un solo archivo, 100% responsive y mobile-first) que simule una Gift Card digital interactiva que se abre como una carta/sobre.
+
+### 1. Especificaciones de Diseño y Tokens (CSS Variables)
+- `--bg-paper`: #F4F1ED (con un patrón SVG sutil de ruido/textura de papel reciclado).
+- `--primary-mauve`: #B07C82 (títulos serif, bordes y acentos).
+- `--text-dark`: #3D2B24 (textos en cursiva y cuerpo).
+- `--text-muted`: #6B5B53 (subtítulos y etiquetas).
+- `--accent-blush`: #F3D1D6 (detalles del sobre y estados hover).
+- `--card-white`: rgba(255, 255, 255, 0.85) (bloques y campos del vale).
+- Tipografías (importar desde Google Fonts):
+  - Serif (Títulos): 'Cormorant Garamond' o 'Playfair Display' (peso 400, uppercase, letter-spacing: 0.08em).
+  - Script (Frases): 'Great Vibes' o 'Alex Brush' (para "un detalle pensado para ti" y "feliz navidad").
+  - Sans-serif (Cuerpo/UI): 'Montserrat' o 'Quicksand' (pesos 300, 400, 500, letter-spacing: 0.05em).
+- Marca de agua de fondo fija o por tarjeta: texto "MAIVA lash" con opacidad 0.04, centrado y detrás del contenido (`z-index: 0`, `pointer-events: none`).
+
+### 2. Arquitectura de Interacción y Animaciones
+- **Estado inicial (`#envelope-screen`):** Pantalla completa (`100vh`) centrada con un sobre CSS 3D/SVG en tonos `--bg-paper` y borde `--primary-mauve`. Incluye un sello circular en el centro con el texto "Abrir" y una animación sutil de pulso (`@keyframes pulse`).
+- **Transición de apertura:** Al hacer clic en el sobre o el sello:
+  1. La solapa superior (`clip-path` o borde triangular) rota en el eje X (`transform: rotateX(180deg)`, `transition: 0.8s ease`).
+  2. La vista del sobre hace fade-out y escala suavemente (`opacity: 0`, `pointer-events: none`).
+  3. Se revela el contenedor principal (`#giftcard-content`) con un scroll vertical suave y tarjetas tipo sección con bordes sutiles, sombras suaves y animación de entrada (`IntersectionObserver` con clase `.reveal` que pasa de `opacity: 0; transform: translateY(24px)` a `opacity: 1; transform: translateY(0)`).
+
+### 3. Estructura DOM y Contenido Exacto (en este orden estricto)
+
+1. **`<section id="hero-cover">` (Portada):**
+   - `<h1>`: `GIFT CARD` (serif, `--primary-mauve`).
+   - `<p class="script-text">`: `un detalle pensado para ti` (script, `--text-dark`).
+   - Elementos decorativos SVG/CSS minimalistas: ilustración sutil de pinza de pestañas a la izquierda y lirios rosados en la esquina superior derecha.
+   - **Restricción:** NO renderizar ningún dato de contacto, número ni enlace en esta sección.
+
+2. **`<section id="voucher-details">` (Detalles del vale):**
+   - `<span class="validity">`: `Válido hasta 28/02 de 2027` (sans-serif, espaciado amplio).
+   - `<h2>`: `GIFT CARD` (serif, `--primary-mauve`).
+   - `<p class="script-text">`: `feliz navidad` (script, `--text-dark`).
+   - Grid/layout con 3 campos de solo lectura con fondo `--card-white` y borde sutil (`border-radius: 8px`):
+     - Label: `VALE POR:` + caja blanca estilizada (puede mostrar `Lash Lifting`).
+     - Label: `PARA:` + caja blanca vacía/estilizada.
+     - Label: `DE:` + caja blanca vacía/estilizada.
+   - Decoración floral en tonos rosa pastel en la esquina inferior derecha.
+   - **Restricción:** NO renderizar datos de contacto en esta sección.
+
+3. **`<section id="service-info">` (Información del servicio):**
+   - `<h2>`: `LASH LIFTING: Diseño personalizado`
+   - `<p class="subtitle">`: `Análisis de pelo y tipo de ojo`
+   - Contenedor flexible (`display: grid`, 2 columnas en desktop / 1 en móvil, `gap: 16px`) con dos tarjetas independientes:
+     - Card 1: `Duración del servicio` / `1:30h a 2h aprox.`
+     - Card 2: `Duración del efecto` / `6 a 8 semanas aprox.`
+
+4. **`<section id="experience-includes">` (Qué incluye):**
+   - `<h2>`: `TU EXPERIENCIA INCLUYE`
+   - Lista `<ul>` sin viñetas por defecto, usando íconos SVG minimalistas (estrellas/destellos o check en color `--primary-mauve`) para cada ítem:
+     - `Evaluación previa`
+     - `Limpieza profunda`
+     - `Rizado y/o elevación`
+     - `Nutrición con bótox y queratina`
+     - `+ 3 hidrataciones`
+     - `Tinte opcional`
+
+5. **`<section id="redeem-contact">` (Contacto y cierre):**
+   - `<h2>`: `CANJEA TU SERVICIO`
+   - `<p class="subtitle">`: `Contáctame para coordinar y agendar tu cita`
+   - Contenedor de botones (`display: flex; flex-direction: column; gap: 12px;`):
+     - Botón 1 (`<a>` con `target="_blank" rel="noopener noreferrer"`): ícono de WhatsApp + texto `+56 9 4235 2427`. `href="https://wa.me/56942352427?text=Hola%20Mar!%20Quiero%20canjear%20mi%20servicio%20de%20lifting%20de%20pesta%C3%B1as."`
+     - Botón 2 (`<a>` con `target="_blank" rel="noopener noreferrer"`): ícono de Instagram + texto `@maivalash`. `href="https://www.instagram.com/maivalash?jplx=enEwcWdwNnRlNTE3&utm_source=qr"`
+   - Mensaje final centrado con estilo destacado: `¡NOS VEMOS!`
+
+### 4. Requisitos Técnicos Adicionales
+- Diseño `max-width: 520px` centrado en escritorio (aspecto de tarjeta/invitación elegante) y `width: 100%` en dispositivos móviles.
+- Código limpio, semántico y completamente funcional sin dependencias externas salvo Google Fonts.
+- Entrega el código completo listo para abrir en el navegador.
+
