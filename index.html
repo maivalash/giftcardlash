@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift Card — Maiva Lash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f2ee;
+      --paper: #faf7f4;
+      --ink: #3e342f;
+      --muted: #7a6b63;
+      --rose: #b8878c;
+      --pine: #2f4a3a;
+      --line: rgba(62, 52, 47, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Montserrat", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-cover {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(62, 52, 47, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-cover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(62, 52, 47, 0.12);
+    }
+
+    .cover-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 10px;
+    }
+
+    .cover-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 8vw, 62px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--rose);
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .cover-sub {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(30px, 6vw, 44px);
+      color: var(--ink);
+      margin: 10px 0 6px;
+      line-height: 1.1;
+    }
+
+    .cover-cta {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--pine);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .reveal {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: dropOpen 0.45s ease forwards;
+    }
+
+    .reveal.is-open {
+      display: flex;
+    }
+
+    @keyframes dropOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cert {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(62, 52, 47, 0.08);
+    }
+
+    .validity {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .xmas-title {
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 7vw, 52px);
+      font-weight: 600;
+      color: var(--rose);
+      margin: 0;
+      line-height: 1.02;
+    }
+
+    .xmas-sub {
+      text-align: center;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(32px, 6.5vw, 46px);
+      color: var(--ink);
+      margin: 4px 0 22px;
+      line-height: 1.05;
+    }
+
+    .field-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .includes {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(62, 52, 47, 0.06);
+    }
+
+    .includes h2 {
+      margin: 0 0 6px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .section-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .includes ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-link {
+      display: block;
+      text-align: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--pine);
+      color: #fff;
+    }
+
+    .btn-link.secondary {
+      background: #fff;
+      color: var(--pine);
+      border: 1px solid var(--pine);
+    }
+
+    .see-you {
+      text-align: center;
+      margin: 20px 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--rose);
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card-cover" id="abrirBtn" role="button" tabindex="0" aria-label="Abrir gift card">
+      <div class="cover-kicker">Maiva Lash</div>
+      <h1 class="cover-title">GIFT CARD</h1>
+      <div class="cover-sub">un detalle pensado para ti</div>
+      <span class="cover-cta">Presiona para abrir</span>
+    </section>
+
+    <section class="reveal" id="contenidoCard" aria-live="polite">
+      <article class="cert">
+        <div class="validity">Válido hasta 28/02 de 2027</div>
+        <h2 class="xmas-title">GIFT CARD</h2>
+        <div class="xmas-sub">feliz navidad</div>
+
+        <div class="field-label">Vale por:</div>
+        <div class="field-box" id="valePor">Lifting de pestañas</div>
+
+        <div class="grid-2">
+          <div>
+            <div class="field-label">Para:</div>
+            <div class="field-box" id="paraTexto">Destinataria</div>
+          </div>
+          <div>
+            <div class="field-label">De:</div>
+            <div class="field-box" id="deTexto">Quien envía</div>
+          </div>
+        </div>
+      </article>
+
+      <section class="includes">
+        <h2>LASH LIFTING: Diseño personalizado</h2>
+        <p class="section-sub">Análisis de pelo y tipo de ojo</p>
+        <div class="meta-list">
+          <div class="meta-item"><strong>Duración del servicio:</strong> 1:30h a 2h aprox.</div>
+          <div class="meta-item"><strong>Duración del efecto:</strong> 6 a 8 semanas aprox.</div>
+        </div>
+      </section>
+
+      <section class="includes">
+        <h2>TU EXPERIENCIA INCLUYE</h2>
+        <ul>
+          <li>Evaluación previa</li>
+          <li>Limpieza profunda</li>
+          <li>Rizado y/o elevación</li>
+          <li>Nutrición con bótox y queratina</li>
+          <li>+ 3 hidrataciones</li>
+          <li>Tinte opcional</li>
+        </ul>
+      </section>
+
+      <section class="includes">
+        <h2>CANJEA TU SERVICIO</h2>
+        <p class="section-sub">Contáctame para coordinar y agendar tu cita</p>
+        <div class="contact-stack">
+          <a class="btn-link" href="https://wa.me/56942352427?text=Hola%20Mar!%20Quiero%20canjear%20mi%20servicio%20de%20lifting%20de%20pesta%C3%B1as." target="_blank" rel="noopener">
+            WhatsApp +56 9 4235 2427
+          </a>
+          <a class="btn-link secondary" href="https://www.instagram.com/maivalash?jplx=enEwcWdwNnRlNTE3&utm_source=qr" target="_blank" rel="noopener">
+            Instagram @maivalash
+          </a>
+        </div>
+        <p class="see-you">¡NOS VEMOS!</p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const para = params.get("para");
+    const de = params.get("de");
+
+    if (para) document.getElementById("paraTexto").textContent = para;
+    if (de) document.getElementById("deTexto").textContent = de;
+
+    const abrirBtn = document.getElementById("abrirBtn");
+    const contenido = document.getElementById("contenidoCard");
+
+    function abrirGiftCard() {
+      contenido.classList.add("is-open");
+      abrirBtn.style.display = "none";
+      contenido.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    abrirBtn.addEventListener("click", abrirGiftCard);
+    abrirBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirGiftCard();
+      }
+    });
+  </script>
+</body>
+</html>
